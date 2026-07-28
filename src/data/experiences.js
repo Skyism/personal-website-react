@@ -1,5 +1,33 @@
 export const experiences = [
   {
+    id: 'scale-ai',
+    title: 'Software Engineer Intern',
+    company: 'Scale AI',
+    location: 'San Francisco, California',
+    period: 'May 2026 - Aug 2026',
+    current: false,
+    type: 'work',
+    description: 'Cloud infrastructure and platform engineering across AWS, GCP, and Azure',
+    responsibilities: [
+      'Engineered infrastructure via Terraform and Kubernetes in AWS, GCP, Azure, reducing deployment latency and preventing drift',
+      'Built a Claude agent to detect and triage anomalies across 20+ Kubernetes clusters, cutting incident detection time 50%',
+      'Designed a generic load testing framework on Kubernetes to systematically test performance hypotheses under varying traffic conditions, simulating up to 40K concurrent users to surface bottlenecks pre-launch',
+    ],
+    technologies: [
+      'Kubernetes',
+      'Terraform',
+      'CI/CD',
+      'AWS',
+      'GCP',
+      'Azure',
+      'Agentic Development',
+    ],
+    impact: {
+      metric: '40K concurrent users simulated',
+      description: 'Cut incident detection time 50% across 20+ clusters',
+    },
+  },
+  {
     id: 'startup-index',
     title: 'Software Engineer',
     company: 'The Startup Index',

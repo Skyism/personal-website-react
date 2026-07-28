@@ -2,7 +2,7 @@ export const education = {
   degree: 'Bachelor of Science in Computer Science',
   school: 'Carnegie Mellon University',
   location: 'Pittsburgh, PA',
-  gpa: '4.0/4.0',
+  gpa: '3.94/4.0',
   period: '2024 - Present',
 
   relevantCoursework: [

@@ -5,7 +5,7 @@ export const personalInfo = {
   email: 'yshenjeffrey@gmail.com',
   phone: '678-557-1821',
   location: 'Pittsburgh, PA',
-  gpa: '4.0/4.0',
+  gpa: '3.94/4.0',
 
   about: `Hi I'm a Computer Science student at CMU, a 15-122 (DSA) TA, HackCMU winner, and driven learner. I believe software can change the world for the better.
 
