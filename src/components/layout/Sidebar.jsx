@@ -17,7 +17,7 @@ export default function Sidebar() {
     return null;
   }
 
-  const currentExperiences = experiences.filter(exp => exp.current);
+  const currentExperiences = experiences.filter(exp => exp.current || exp.showInStatus);
   const projectCount = projects.length;
 
   const navItems = [

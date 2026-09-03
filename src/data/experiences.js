@@ -6,6 +6,7 @@ export const experiences = [
     location: 'San Francisco, California',
     period: 'May 2026 - Aug 2026',
     current: false,
+    showInStatus: true,
     type: 'work',
     description: 'Cloud infrastructure and platform engineering across AWS, GCP, and Azure',
     responsibilities: [
