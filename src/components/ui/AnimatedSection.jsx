@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 
 export default function AnimatedSection({
@@ -10,7 +10,8 @@ export default function AnimatedSection({
   sx = {},
 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true });
+  const reduceMotion = useReducedMotion();
 
   const directions = {
     up: { y: 40, x: 0 },
@@ -39,8 +40,8 @@ export default function AnimatedSection({
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
+      initial={reduceMotion ? false : 'hidden'}
+      animate={isInView || reduceMotion ? 'visible' : 'hidden'}
       variants={variants}
       style={{ width: sx.width || 'auto' }}
     >

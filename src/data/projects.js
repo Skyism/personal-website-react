@@ -1,5 +1,69 @@
 export const projects = [
   {
+    id: 'gossip-averaging',
+    title: 'Self-Healing Gossip Averaging',
+    slug: 'gossip-averaging',
+    category: 'ACADEMIC',
+    tags: ['Go', 'Distributed Systems'],
+    featured: true,
+    shortDescription: 'Go library that averages data across machines with no coordinator, and keeps working through lost messages, crashes, and network splits',
+    fullDescription: `Final project for 15-440 Distributed Systems, built with one teammate. A group of machines computes the average of their data over unreliable UDP, with no machine in charge. Each one only talks to its neighbors, and the group still settles on the right answer when messages are lost, machines crash, or the network splits.
+
+I wrote the UDP runtime, the wire format, the deterministic simulator, the ring all-reduce baseline, the benchmark tools, and a live view that runs in the browser. My teammate wrote the protocol core, the failure detector, and the conservation checker.
+
+We measured it against ring all-reduce. The ring is 3x to 4x faster when nothing goes wrong. Gossip pulls ahead from 20% message loss, or when one machine runs 2x to 5x slower than the rest at 36 and 64 nodes. All runs were on one host.`,
+    technologies: ['Go', 'UDP', 'Distributed Systems', 'Fault Tolerance', 'Simulation Testing'],
+    links: {
+      live: null,
+      github: 'https://github.com/Skyism/self-healing-gossip-averaging',
+      paper: null,
+    },
+    highlights: [
+      'Every gossip trial finished at up to 90% message loss, while our ring all-reduce baseline stopped finishing at 40%',
+      'The simulator replays any failing run bit for bit from its seed',
+      'A randomized test of loss, crashes, restarts, joins, and partitions passes 5,000 seeds',
+      'Trained an MNIST model across 16 workers through a crash, a partition, and 90% loss, staying within 0.001 of synchronous SGD in held-out loss',
+    ],
+    period: 'November 2026 - December 2026',
+    impact: {
+      messageLossSurvived: '90%',
+      randomizedTestSeeds: '5,000',
+      nodesTested: 'Up to 64',
+    },
+  },
+  {
+    id: 'imitation-game',
+    title: 'The Imitation Game: Human-Like Chess Model',
+    slug: 'imitation-game',
+    category: 'ACADEMIC',
+    tags: ['Python', 'PyTorch', 'Generative AI'],
+    featured: true,
+    shortDescription: 'Chess model that plays like a human at the rating you choose, without searching ahead, using GRPO fine-tuning and tuned decoding',
+    fullDescription: `Final project for 10-423 Generative AI, built in a team of three. Models such as Allie and Maia-2 predict human chess moves well, but they do not play at the rating you ask for. We tested whether they can, without searching ahead at every move.
+
+I designed and wrote the GRPO reward and training loop, which fine-tunes the model so that its mistakes match the mistakes human players make at each rating. I also built the demo, where you can play a bot or watch recorded games.
+
+Fine-tuning cut the rating error of the original model from 153 to 106 Elo. A decoding schedule built by a teammate did better, at 54 Elo, and needs no training. Neither one adds any time per move.`,
+    technologies: ['Python', 'PyTorch', 'GRPO', 'LoRA', 'Stockfish'],
+    links: {
+      live: null,
+      github: 'https://github.com/ChessDouDou/imitation-game',
+      paper: null,
+    },
+    highlights: [
+      'Designed a reward that compares the model\'s mistakes with those of human players at the same rating',
+      'Trained LoRA adapters on an 87M and a 355M parameter model, with three seeds each',
+      'Tested on 20,000 positions from real Lichess games',
+      'Checked the results with 2,400 games between bots for each model, with no chess engine involved',
+    ],
+    period: 'November 2026 - December 2026',
+    impact: {
+      originalRatingError: '153 Elo',
+      afterFineTuning: '106 Elo',
+      withTunedDecoding: '54 Elo',
+    },
+  },
+  {
     id: 'csync',
     title: 'CSync: College Application Platform',
     slug: 'csync',
@@ -64,8 +128,7 @@ I learned many skills during the development of this project, including RESTful 
     ],
     period: 'May 2025 - August 2025',
     impact: {
-      users: '500+',
-      metric: 'Daily active users',
+      dailyActiveUsers: '500+',
       responseTime: '<100ms',
       uptime: '99.9%',
     },
@@ -105,7 +168,7 @@ Winning 1st place out of 200+ submissions at HackCMU demonstrated our team's abi
     ],
     links: {
       live: null,
-      github: null,
+      github: 'https://github.com/Skyism/Driftwords',
       paper: null,
     },
     images: {
@@ -161,7 +224,7 @@ This project demonstrated my ability to integrate AI/ML capabilities into practi
     ],
     links: {
       live: null,
-      github: null,
+      github: 'https://github.com/Skyism/gmailagent',
       paper: null,
     },
     images: {
@@ -193,7 +256,7 @@ This project demonstrated my ability to integrate AI/ML capabilities into practi
     skills: ['Backend Development', 'Database Design', 'API Development', 'Analytics'],
     links: {
       live: null,
-      github: null,
+      github: 'https://github.com/Skyism/YeetURL',
       paper: null,
     },
     images: {
@@ -221,7 +284,7 @@ This project demonstrated my ability to integrate AI/ML capabilities into practi
     skills: ['Artificial Intelligence', 'Game Theory', 'Probability', 'Strategic Thinking', 'Algorithm Design'],
     links: {
       live: null,
-      github: null,
+      github: 'https://github.com/Skyism/pokerAI',
       paper: null,
     },
     images: {
@@ -249,7 +312,7 @@ This project demonstrated my ability to integrate AI/ML capabilities into practi
     skills: ['Algorithm Design', 'Data Structures', 'Optimization', 'Python'],
     links: {
       live: null,
-      github: null,
+      github: 'https://github.com/Skyism/wordHuntSolver',
       paper: null,
     },
     images: {
@@ -277,7 +340,7 @@ This project demonstrated my ability to integrate AI/ML capabilities into practi
     skills: ['Browser Automation', 'API Integration', 'JavaScript', 'Productivity Tools'],
     links: {
       live: null,
-      github: null,
+      github: 'https://github.com/Skyism/when2meet_filler',
       paper: null,
     },
     images: {
@@ -333,7 +396,7 @@ This project demonstrated my ability to integrate AI/ML capabilities into practi
     skills: ['Systems Programming', 'C Programming', 'Operating Systems', 'Memory Management'],
     links: {
       live: null,
-      github: null,
+      github: 'https://github.com/Skyism/bean18',
       paper: null,
     },
     images: {

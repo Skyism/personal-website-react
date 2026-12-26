@@ -1,296 +1,155 @@
 import { useState, useEffect } from 'react';
-import { Box, Typography, Button } from '@mui/material';
-import { motion } from 'framer-motion';
+import { Box, Typography, Button, Link } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import { Link as ScrollLink } from 'react-scroll';
+import SocialLinks from '../ui/SocialLinks';
+import TerminalWindow, { Prompt } from '../ui/TerminalWindow';
 import { personalInfo } from '../../data/personal';
 import { projects } from '../../data/projects';
 
-export default function TerminalHero() {
-  const [displayedText, setDisplayedText] = useState('');
-  const [currentLine, setCurrentLine] = useState(0);
-  const [isTyping, setIsTyping] = useState(true);
+const LISTED_PROJECTS = 5;
+const TYPE_MS = 28;
+const ENTER_MS = 180;
 
-  const terminalLines = [
-    { type: 'command', text: 'jshen@cmu:~$ cat README.md' },
-    { type: 'blank' },
-    { type: 'output', text: `# ${personalInfo.name}` },
-    { type: 'output', text: `${personalInfo.subtitle}` },
-    { type: 'blank' },
-    { type: 'output', text: '## About' },
-    { type: 'output', text: personalInfo.about.split('\n\n')[0] },
-    { type: 'blank' },
-    { type: 'output', text: `## GPA: ${personalInfo.gpa} | Projects: ${projects.length}+ | Users served: 500+` },
-    { type: 'blank' },
-    { type: 'command', text: 'jshen@cmu:~$ open ./resume.pdf' },
-    { type: 'output', text: '> Opening Yinchu_Shen_Resume.pdf...' },
-    { type: 'blank' },
-    { type: 'command', text: 'jshen@cmu:~$ ls ./projects/' },
-    { type: 'output', text: `csync/  hackcmu-winner/  gmail-agent/  url-shortener/  poker-ai/  +${projects.length - 5} more...` },
-    { type: 'blank' },
-    { type: 'command', text: 'jshen@cmu:~$', showCursor: true },
-  ];
+const resumeUrl = personalInfo.socialLinks.resume;
+
+// Commands are typed out, then their output prints at once, like a real shell.
+const steps = [
+  {
+    command: 'cat README.md',
+    output: (
+      <>
+        <Typography component="h1" sx={{ fontFamily: 'monospace', fontWeight: 'bold', color: 'text.primary' }}>
+          # {personalInfo.name}
+        </Typography>
+        <div>{personalInfo.subtitle}</div>
+        <Box sx={{ marginTop: '6px' }}>## About</Box>
+        <div>{personalInfo.about.split('\n\n')[0]}</div>
+        <Box sx={{ marginTop: '6px' }}>
+          ## GPA: {personalInfo.gpa} | Projects: {projects.length} | Users served: 500+
+        </Box>
+      </>
+    ),
+  },
+  {
+    command: 'open ./resume.pdf',
+    output: (
+      <>
+        &gt;{' '}
+        <Link href={resumeUrl} target="_blank" rel="noopener noreferrer" color="inherit">
+          {resumeUrl.split('/').pop()}
+        </Link>
+      </>
+    ),
+  },
+  {
+    command: 'ls ./projects/',
+    output: (
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', columnGap: '20px' }}>
+        {projects.slice(0, LISTED_PROJECTS).map((project) => (
+          <Link key={project.id} component={RouterLink} to={`/projects/${project.slug}`} color="inherit" underline="hover">
+            {project.slug}/
+          </Link>
+        ))}
+        <span>+{projects.length - LISTED_PROJECTS} more...</span>
+      </Box>
+    ),
+  },
+];
+
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export default function TerminalHero() {
+  const [position, setPosition] = useState(() => ({
+    step: prefersReducedMotion() ? steps.length : 0,
+    typed: 0,
+  }));
 
   useEffect(() => {
-    if (!isTyping || currentLine >= terminalLines.length) {
-      setIsTyping(false);
-      return;
-    }
+    if (position.step >= steps.length) return;
+    const isTyped = position.typed >= steps[position.step].command.length;
+    const timer = setTimeout(
+      () =>
+        setPosition(({ step, typed }) =>
+          isTyped ? { step: step + 1, typed: 0 } : { step, typed: typed + 1 }
+        ),
+      isTyped ? ENTER_MS : TYPE_MS
+    );
+    return () => clearTimeout(timer);
+  }, [position]);
 
-    const currentLineData = terminalLines[currentLine];
-    if (!currentLineData) {
-      setIsTyping(false);
-      return;
-    }
-
-    if (currentLineData.type === 'blank') {
-      const timer = setTimeout(() => {
-        setDisplayedText(prev => prev + '\n');
-        setCurrentLine(prev => prev + 1);
-      }, 100);
-      return () => clearTimeout(timer);
-    }
-
-    let charIndex = 0;
-    const fullText = currentLineData.text || '';
-    const linePrefix = currentLineData.type === 'command' ? '' : '  ';
-
-    const typeInterval = setInterval(() => {
-      if (charIndex < fullText.length) {
-        setDisplayedText(prev => {
-          const lines = prev.split('\n');
-          const lastLine = lines[lines.length - 1] || '';
-          lines[lines.length - 1] = linePrefix + fullText.substring(0, charIndex + 1);
-          return lines.join('\n');
-        });
-        charIndex++;
-      } else {
-        clearInterval(typeInterval);
-        const delay = currentLineData.type === 'command' ? 200 : 150;
-        setTimeout(() => {
-          setDisplayedText(prev => prev + '\n');
-          setCurrentLine(prev => prev + 1);
-        }, delay);
-      }
-    }, currentLineData.type === 'command' ? 20 : 15);
-
-    return () => clearInterval(typeInterval);
-  }, [currentLine, isTyping]);
+  const cursor = (
+    <Box
+      component="span"
+      aria-hidden="true"
+      sx={{
+        width: '9px',
+        height: '17px',
+        backgroundColor: 'text.primary',
+        display: 'inline-block',
+        verticalAlign: 'text-bottom',
+        animation: 'blink 1s step-end infinite',
+        '@keyframes blink': { '50%': { opacity: 0 } },
+        '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+      }}
+    />
+  );
 
   return (
-    <Box
-      id="about"
-      sx={{
-        marginBottom: '32px',
-      }}
-    >
-      <Box
-        sx={{
-          border: '2px solid',
-          borderColor: 'text.primary',
-          borderRadius: '6px',
-          overflow: 'hidden',
-          backgroundColor: 'background.paper',
-          boxShadow: theme => theme.palette.mode === 'light'
-            ? '4px 4px 0 #ccc'
-            : '4px 4px 0 #333',
-          marginBottom: '16px',
-        }}
-      >
-        {/* Terminal Title Bar */}
-        <Box
-          sx={{
-            backgroundColor: theme => theme.palette.mode === 'light' ? '#ddd' : '#333',
-            borderBottom: '1px solid',
-            borderColor: theme => theme.palette.mode === 'light' ? '#bbb' : '#555',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '6px 12px',
-          }}
-        >
-          <Box
-            sx={{
-              width: '12px',
-              height: '12px',
-              borderRadius: '50%',
-              backgroundColor: theme => theme.palette.mode === 'light' ? '#bbb' : '#666',
-              border: '1px solid',
-              borderColor: theme => theme.palette.mode === 'light' ? '#aaa' : '#555',
-            }}
-          />
-          <Box
-            sx={{
-              width: '12px',
-              height: '12px',
-              borderRadius: '50%',
-              backgroundColor: theme => theme.palette.mode === 'light' ? '#bbb' : '#666',
-              border: '1px solid',
-              borderColor: theme => theme.palette.mode === 'light' ? '#aaa' : '#555',
-            }}
-          />
-          <Box
-            sx={{
-              width: '12px',
-              height: '12px',
-              borderRadius: '50%',
-              backgroundColor: theme => theme.palette.mode === 'light' ? '#bbb' : '#666',
-              border: '1px solid',
-              borderColor: theme => theme.palette.mode === 'light' ? '#aaa' : '#555',
-            }}
-          />
-          <Typography
-            sx={{
-              fontSize: '11px',
-              color: 'text.secondary',
-              marginLeft: '8px',
-              fontFamily: 'monospace',
-            }}
-          >
-            ~/ jshen.dev — zsh
-          </Typography>
+    <Box id="about" sx={{ marginBottom: '32px' }}>
+      <TerminalWindow title="~/ jshen.dev — zsh" sx={{ marginBottom: '16px' }}>
+        {/* Text that hasn't been reached yet is hidden but keeps its space, so the page never jumps */}
+        {steps.map(({ command, output }, index) => {
+          const isDone = index < position.step;
+          const isCurrent = index === position.step;
+          const typed = isDone ? command.length : isCurrent ? position.typed : 0;
+          return (
+            <Box key={command} sx={{ marginBottom: '6px' }}>
+              <Box sx={{ visibility: isDone || isCurrent ? 'visible' : 'hidden' }}>
+                <Prompt>
+                  {command.slice(0, typed)}
+                  {isCurrent && cursor}
+                </Prompt>
+              </Box>
+              <Typography
+                component="div"
+                sx={{
+                  visibility: isDone ? 'visible' : 'hidden',
+                  fontFamily: 'monospace',
+                  color: 'text.secondary',
+                  paddingLeft: '16px',
+                }}
+              >
+                {output}
+              </Typography>
+            </Box>
+          );
+        })}
+        <Box sx={{ visibility: position.step >= steps.length ? 'visible' : 'hidden' }}>
+          <Prompt>{cursor}</Prompt>
         </Box>
-
-        {/* Terminal Body */}
-        <Box
-          sx={{
-            padding: '16px',
-            fontFamily: 'monospace',
-            fontSize: '12px',
-            lineHeight: 1.8,
-            minHeight: '400px',
-            backgroundColor: theme => theme.palette.mode === 'light' ? '#ffffff' : '#0d0d0d',
-            color: theme => theme.palette.mode === 'light' ? '#222' : '#e0e0e0',
-            whiteSpace: 'pre-wrap',
-          }}
-        >
-          {displayedText.split('\n').map((line, idx) => {
-            if (line.startsWith('jshen@cmu:~$')) {
-              return (
-                <Box key={idx} sx={{ marginBottom: line === '' ? '6px' : 0 }}>
-                  <Typography
-                    component="span"
-                    sx={{
-                      color: theme => theme.palette.mode === 'light' ? '#555' : '#aaa',
-                      fontFamily: 'monospace',
-                    }}
-                  >
-                    jshen@cmu:~$
-                  </Typography>
-                  {line.replace('jshen@cmu:~$', '').trim() && (
-                    <Typography
-                      component="span"
-                      sx={{
-                        color: 'text.primary',
-                        fontFamily: 'monospace',
-                        marginLeft: '8px',
-                      }}
-                    >
-                      {line.replace('jshen@cmu:~$', '').trim()}
-                    </Typography>
-                  )}
-                  {idx === displayedText.split('\n').length - 1 && line.includes('jshen@cmu:~$') && (
-                    <Box
-                      component="span"
-                      sx={{
-                        width: '8px',
-                        height: '14px',
-                        backgroundColor: 'text.primary',
-                        display: 'inline-block',
-                        marginLeft: '2px',
-                        animation: 'blink 1s step-end infinite',
-                        '@keyframes blink': {
-                          '50%': { opacity: 0 },
-                        },
-                      }}
-                    />
-                  )}
-                </Box>
-              );
-            } else if (line.startsWith('#')) {
-              return (
-                <Box key={idx} sx={{ marginBottom: line === '' ? '6px' : 0 }}>
-                  <Typography
-                    component="span"
-                    sx={{
-                      color: 'text.secondary',
-                      fontFamily: 'monospace',
-                    }}
-                  >
-                    {line.replace(/^  /, '')}
-                  </Typography>
-                  {line.includes(personalInfo.name) && (
-                    <Typography
-                      component="span"
-                      sx={{
-                        color: 'text.primary',
-                        fontWeight: 'bold',
-                        fontFamily: 'monospace',
-                      }}
-                    >
-                      {' '}{personalInfo.name}
-                    </Typography>
-                  )}
-                </Box>
-              );
-            } else if (line.startsWith('>')) {
-              return (
-                <Box key={idx} sx={{ marginBottom: line === '' ? '6px' : 0 }}>
-                  <Typography
-                    sx={{
-                      color: 'text.secondary',
-                      fontFamily: 'monospace',
-                      marginLeft: '16px',
-                    }}
-                  >
-                    {line.replace(/^  /, '')}
-                  </Typography>
-                </Box>
-              );
-            } else if (line.trim() === '') {
-              return <Box key={idx} sx={{ height: '6px' }} />;
-            } else {
-              return (
-                <Box key={idx} sx={{ marginBottom: line === '' ? '6px' : 0 }}>
-                  <Typography
-                    sx={{
-                      color: 'text.secondary',
-                      fontFamily: 'monospace',
-                      marginLeft: line.startsWith('  ') ? '16px' : '0',
-                    }}
-                  >
-                    {line}
-                  </Typography>
-                </Box>
-              );
-            }
-          })}
-        </Box>
-      </Box>
+      </TerminalWindow>
 
       {/* CTA Buttons */}
-      <Box sx={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
-        <ScrollLink to="projects" smooth={true} duration={500} offset={-70}>
-          <Button
-            variant="contained"
-            sx={{
-              padding: '8px 20px',
-              border: '2px solid',
-              borderColor: 'text.primary',
-              backgroundColor: 'text.primary',
-              color: 'background.paper',
-              borderRadius: '4px',
-              fontSize: '12px',
-              fontFamily: 'monospace',
-              textTransform: 'none',
-              '&:hover': {
-                backgroundColor: 'text.primary',
-                opacity: 0.9,
-              },
-            }}
-          >
-            ./view-work.sh
-          </Button>
-        </ScrollLink>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', marginTop: '20px' }}>
+        <Button
+          component={ScrollLink}
+          to="projects"
+          href="#projects"
+          smooth={true}
+          duration={500}
+          offset={-90}
+          variant="contained"
+        >
+          ./view-work.sh
+        </Button>
+        <Button href={resumeUrl} target="_blank" rel="noopener noreferrer" variant="outlined">
+          ./resume.pdf
+        </Button>
+        {/* The sidebar has these links on wide screens */}
+        <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+          <SocialLinks spacing={0.5} />
+        </Box>
       </Box>
     </Box>
   );

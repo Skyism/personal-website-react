@@ -7,7 +7,7 @@ export default function SkillsSection() {
       <Typography
         sx={{
           fontFamily: 'monospace',
-          fontSize: '12px',
+          fontSize: '13px',
           color: 'text.secondary',
           marginBottom: '8px',
         }}
@@ -17,7 +17,7 @@ export default function SkillsSection() {
       <Box
         sx={{
           fontFamily: 'monospace',
-          fontSize: '12px',
+          fontSize: '13px',
           lineHeight: 1.9,
           color: 'text.secondary',
         }}

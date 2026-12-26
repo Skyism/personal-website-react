@@ -9,9 +9,6 @@ export default function ExperienceCard({ experience }) {
   };
 
   const filename = getFilename(experience);
-  const periodDisplay = experience.current
-    ? `${experience.period.split(' - ')[0]} – Present · current`
-    : experience.period;
 
   return (
     <Box
@@ -32,7 +29,8 @@ export default function ExperienceCard({ experience }) {
           borderColor: 'divider',
           display: 'flex',
           alignItems: 'center',
-          gap: '8px',
+          flexWrap: 'wrap',
+          gap: '4px 8px',
           padding: '8px 12px',
         }}
       >
@@ -43,7 +41,7 @@ export default function ExperienceCard({ experience }) {
             border: '1px solid',
             borderColor: 'text.secondary',
             backgroundColor: theme => theme.palette.mode === 'light' ? '#ddd' : '#444',
-            fontSize: '8px',
+            fontSize: '10px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -55,8 +53,11 @@ export default function ExperienceCard({ experience }) {
         <Typography
           sx={{
             fontFamily: 'monospace',
-            fontSize: '11px',
+            fontSize: '13px',
             color: 'text.secondary',
+            // Leave room for the 14px icon and its 8px gap
+            maxWidth: 'calc(100% - 22px)',
+            overflowWrap: 'anywhere',
           }}
         >
           {filename}
@@ -65,11 +66,11 @@ export default function ExperienceCard({ experience }) {
           <Typography
             sx={{
               fontFamily: 'monospace',
-              fontSize: '10px',
+              fontSize: '12px',
               color: 'text.secondary',
             }}
           >
-            {periodDisplay}
+            {experience.period}
           </Typography>
         </Box>
       </Box>
@@ -77,6 +78,7 @@ export default function ExperienceCard({ experience }) {
       {/* Card Body */}
       <Box sx={{ padding: '12px 16px' }}>
         <Typography
+          component="h3"
           sx={{
             fontSize: '14px',
             fontWeight: 'bold',
@@ -88,28 +90,24 @@ export default function ExperienceCard({ experience }) {
         </Typography>
         <Typography
           sx={{
-            fontSize: '12px',
+            fontSize: '13px',
             color: 'text.secondary',
             marginBottom: '8px',
             fontFamily: 'monospace',
           }}
         >
-          {experience.company} · {experience.location}
+          {[experience.company, experience.location].filter(Boolean).join(' · ')}
         </Typography>
 
         <Box
           component="ul"
           sx={{
-            fontSize: '12px',
+            fontSize: '13px',
             color: 'text.secondary',
             lineHeight: 1.7,
-            paddingLeft: '16px',
+            paddingLeft: 0,
             marginBottom: '10px',
             listStyle: 'none',
-            '& li::marker': {
-              content: '"// "',
-              color: 'text.secondary',
-            },
             '& li': {
               marginBottom: '4px',
             },
@@ -120,10 +118,10 @@ export default function ExperienceCard({ experience }) {
               key={index}
               component="li"
               sx={{
-                fontSize: '12px',
+                fontSize: '13px',
                 color: 'text.secondary',
                 lineHeight: 1.7,
-                paddingLeft: '16px',
+                paddingLeft: '28px',
                 position: 'relative',
                 '&::before': {
                   content: '"// "',
@@ -146,7 +144,7 @@ export default function ExperienceCard({ experience }) {
               size="small"
               sx={{
                 fontFamily: 'monospace',
-                fontSize: '10px',
+                fontSize: '12px',
                 color: 'text.secondary',
                 backgroundColor: theme => theme.palette.mode === 'light' ? '#f0f0f0' : '#2a2a2a',
                 border: '1px solid',

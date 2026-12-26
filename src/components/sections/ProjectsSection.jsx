@@ -1,7 +1,6 @@
-import { Box, Typography } from '@mui/material';
+import { Box, Link, Typography } from '@mui/material';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import AnimatedSection from '../ui/AnimatedSection';
+import { Link as RouterLink } from 'react-router-dom';
 import CodeSectionHeader, { SectionSeparator } from '../ui/CodeSectionHeader';
 import { projects } from '../../data/projects';
 
@@ -25,7 +24,6 @@ const getProjectIcon = (category) => {
 
 export default function ProjectsSection() {
   const [selectedCategory, setSelectedCategory] = useState('ALL');
-  const navigate = useNavigate();
 
   const filteredProjects =
     selectedCategory === 'ALL'
@@ -49,6 +47,7 @@ export default function ProjectsSection() {
           sx={{
             display: 'flex',
             gap: 0,
+            overflowX: 'auto',
             borderBottom: '1px solid',
             borderColor: 'divider',
             marginBottom: 0,
@@ -57,10 +56,14 @@ export default function ProjectsSection() {
           {categories.map((cat) => (
             <Box
               key={cat}
+              component="button"
+              type="button"
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
               sx={{
-                padding: '6px 14px',
-                fontSize: '11px',
+                padding: '8px 14px',
+                flexShrink: 0,
+                fontSize: '13px',
                 color: selectedCategory === cat ? 'text.primary' : 'text.secondary',
                 border: '1px solid',
                 borderColor: selectedCategory === cat ? 'divider' : 'transparent',
@@ -99,7 +102,7 @@ export default function ProjectsSection() {
               borderColor: 'divider',
               padding: '8px 12px',
               fontFamily: 'monospace',
-              fontSize: '11px',
+              fontSize: '13px',
               color: 'text.secondary',
             }}
           >
@@ -112,15 +115,14 @@ export default function ProjectsSection() {
               gap: 0,
             }}
           >
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <Box
                 key={project.id}
-                onClick={() => navigate(`/projects/${project.slug}`)}
                 sx={{
                   border: '1px solid',
                   borderColor: 'divider',
                   padding: '14px',
-                  cursor: 'pointer',
+                  position: 'relative',
                   transition: 'background 0.2s',
                   backgroundColor: project.featured
                     ? (theme => theme.palette.mode === 'light' ? '#f0f0f0' : '#2a2a2a')
@@ -139,19 +141,29 @@ export default function ProjectsSection() {
                   {getProjectIcon(project.category)}
                 </Typography>
                 <Typography
+                  component="h3"
                   sx={{
                     fontFamily: 'monospace',
-                    fontSize: '11px',
+                    fontSize: '13px',
                     fontWeight: 'bold',
                     color: 'text.primary',
                     marginBottom: '3px',
                   }}
                 >
-                  {project.title.split(':')[0].toLowerCase().replace(/\s+/g, '-')}/
+                  {/* ::after makes the whole tile open the project */}
+                  <Link
+                    component={RouterLink}
+                    to={`/projects/${project.slug}`}
+                    color="inherit"
+                    underline="none"
+                    sx={{ '&::after': { content: '""', position: 'absolute', inset: 0 } }}
+                  >
+                    {project.slug}/
+                  </Link>
                 </Typography>
                 <Typography
                   sx={{
-                    fontSize: '10px',
+                    fontSize: '12px',
                     color: 'text.secondary',
                     lineHeight: 1.4,
                     marginBottom: '4px',
@@ -163,7 +175,7 @@ export default function ProjectsSection() {
                   sx={{
                     display: 'inline-block',
                     fontFamily: 'monospace',
-                    fontSize: '9px',
+                    fontSize: '11px',
                     color: 'text.secondary',
                     border: '1px solid',
                     borderColor: 'divider',
@@ -172,8 +184,27 @@ export default function ProjectsSection() {
                     marginTop: '4px',
                   }}
                 >
-                  {project.category} {project.links?.live ? `· ${project.links.live.replace('https://', '')}` : ''}
+                  {project.category}
                 </Box>
+                {[project.links.github, project.links.live].filter(Boolean).map((href) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    color="inherit"
+                    sx={{
+                      position: 'relative',
+                      display: 'inline-block',
+                      fontFamily: 'monospace',
+                      fontSize: '13px',
+                      padding: '6px 0',
+                      marginLeft: '12px',
+                    }}
+                  >
+                    {href === project.links.github ? 'github' : href.replace('https://', '')}
+                  </Link>
+                ))}
               </Box>
             ))}
           </Box>

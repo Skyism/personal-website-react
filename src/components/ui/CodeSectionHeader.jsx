@@ -14,6 +14,7 @@ export default function CodeSectionHeader({ comment, title, subtitle }) {
         {comment}
       </Typography>
       <Typography
+        component="h2"
         sx={{
           fontFamily: 'monospace',
           fontSize: '20px',

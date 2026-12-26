@@ -23,10 +23,10 @@ export default function ResearchSection() {
               }}
             >
               <Typography
-                component="h4"
+                component="h3"
                 sx={{
                   fontFamily: 'monospace',
-                  fontSize: '13px',
+                  fontSize: '14px',
                   color: 'text.primary',
                   fontWeight: 'bold',
                   marginBottom: '4px',
@@ -36,7 +36,7 @@ export default function ResearchSection() {
               </Typography>
               <Typography
                 sx={{
-                  fontSize: '12px',
+                  fontSize: '13px',
                   color: 'text.secondary',
                   lineHeight: 1.6,
                   marginTop: '4px',
@@ -50,7 +50,7 @@ export default function ResearchSection() {
                     <Typography
                       key={idx}
                       sx={{
-                        fontSize: '12px',
+                        fontSize: '13px',
                         color: 'text.secondary',
                         lineHeight: 1.6,
                         marginTop: '4px',
@@ -69,7 +69,7 @@ export default function ResearchSection() {
                     size="small"
                     sx={{
                       fontFamily: 'monospace',
-                      fontSize: '10px',
+                      fontSize: '12px',
                       color: 'text.secondary',
                       backgroundColor: theme => theme.palette.mode === 'light' ? '#f0f0f0' : '#2a2a2a',
                       border: '1px solid',
@@ -85,7 +85,7 @@ export default function ResearchSection() {
                 <Box
                   sx={{
                     fontFamily: 'monospace',
-                    fontSize: '10px',
+                    fontSize: '12px',
                     border: '1px solid',
                     borderColor: 'text.secondary',
                     display: 'inline-block',

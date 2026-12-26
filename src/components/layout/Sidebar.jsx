@@ -76,7 +76,7 @@ export default function Sidebar() {
         </Typography>
         <Typography
           sx={{
-            fontSize: '12px',
+            fontSize: '13px',
             color: 'text.secondary',
             fontFamily: 'monospace',
           }}
@@ -85,7 +85,7 @@ export default function Sidebar() {
         </Typography>
         <Typography
           sx={{
-            fontSize: '12px',
+            fontSize: '13px',
             color: 'text.secondary',
             fontFamily: 'monospace',
             marginTop: '4px',
@@ -102,7 +102,7 @@ export default function Sidebar() {
       <Box sx={{ padding: '0 20px', marginBottom: '24px' }}>
         <Typography
           sx={{
-            fontSize: '11px',
+            fontSize: '13px',
             textTransform: 'uppercase',
             letterSpacing: '2px',
             color: 'text.secondary',
@@ -118,7 +118,8 @@ export default function Sidebar() {
             to={item.id}
             spy={true}
             smooth={true}
-            offset={-70}
+            offset={-90}
+            href={`#${item.id}`}
             duration={500}
             style={{ textDecoration: 'none', color: 'inherit' }}
           >
@@ -131,7 +132,7 @@ export default function Sidebar() {
                 borderRadius: '4px',
                 marginBottom: '2px',
                 cursor: 'pointer',
-                fontSize: '13px',
+                fontSize: '14px',
                 color: 'text.secondary',
                 fontFamily: 'monospace',
                 '&:hover': {
@@ -154,7 +155,7 @@ export default function Sidebar() {
       <Box sx={{ padding: '0 20px', marginBottom: '24px' }}>
         <Typography
           sx={{
-            fontSize: '11px',
+            fontSize: '13px',
             textTransform: 'uppercase',
             letterSpacing: '2px',
             color: 'text.secondary',
@@ -166,14 +167,17 @@ export default function Sidebar() {
         </Typography>
         <Box
           sx={{
-            fontSize: '12px',
+            fontSize: '13px',
             color: 'text.secondary',
             fontFamily: 'monospace',
-            lineHeight: 1.9,
+            lineHeight: 1.5,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '8px',
           }}
         >
           {currentExperiences.map((exp, idx) => (
-            <Box key={idx} sx={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <Box key={idx} sx={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
               <Box
                 sx={{
                   width: 6,
@@ -181,6 +185,7 @@ export default function Sidebar() {
                   borderRadius: '50%',
                   backgroundColor: 'text.primary',
                   flexShrink: 0,
+                  transform: 'translateY(-2px)',
                 }}
               />
               <span>{exp.title} @ {exp.company}</span>
@@ -193,7 +198,7 @@ export default function Sidebar() {
       <Box sx={{ padding: '0 20px' }}>
         <Typography
           sx={{
-            fontSize: '11px',
+            fontSize: '13px',
             textTransform: 'uppercase',
             letterSpacing: '2px',
             color: 'text.secondary',
@@ -205,7 +210,7 @@ export default function Sidebar() {
         </Typography>
         <Box
           sx={{
-            fontSize: '12px',
+            fontSize: '13px',
             color: 'text.secondary',
             fontFamily: 'monospace',
             lineHeight: 2,

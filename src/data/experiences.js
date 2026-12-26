@@ -1,5 +1,16 @@
 export const experiences = [
   {
+    id: 'carthage-capital',
+    title: 'Incoming AI Intern',
+    company: 'Carthage Capital',
+    period: 'Spring 2027',
+    current: false,
+    showInStatus: true,
+    type: 'work',
+    responsibilities: [],
+    technologies: [],
+  },
+  {
     id: 'scale-ai',
     title: 'Software Engineer Intern',
     company: 'Scale AI',

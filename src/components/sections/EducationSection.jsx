@@ -12,7 +12,7 @@ export default function EducationSection() {
       <Typography
         sx={{
           fontFamily: 'monospace',
-          fontSize: '12px',
+          fontSize: '13px',
           color: 'text.secondary',
           marginBottom: '8px',
         }}
@@ -39,7 +39,7 @@ export default function EducationSection() {
               backgroundColor: theme => theme.palette.mode === 'light' ? '#ddd' : '#444',
               border: '1px solid',
               borderColor: 'divider',
-              fontSize: '10px',
+              fontSize: '12px',
               color: 'text.secondary',
             }}
           >
@@ -50,7 +50,7 @@ export default function EducationSection() {
               component="h3"
               sx={{
                 fontFamily: 'monospace',
-                fontSize: '12px',
+                fontSize: '13px',
                 fontWeight: 'bold',
                 color: 'text.primary',
               }}
@@ -59,7 +59,7 @@ export default function EducationSection() {
             </Typography>
             <Typography
               sx={{
-                fontSize: '12px',
+                fontSize: '13px',
                 color: 'text.secondary',
                 marginTop: '3px',
               }}
@@ -68,7 +68,7 @@ export default function EducationSection() {
             </Typography>
             <Typography
               sx={{
-                fontSize: '12px',
+                fontSize: '13px',
                 color: 'text.primary',
                 fontWeight: 'bold',
                 marginTop: '3px',
@@ -80,7 +80,7 @@ export default function EducationSection() {
         </Box>
         <Box
           sx={{
-            fontSize: '10px',
+            fontSize: '12px',
             color: 'text.secondary',
             lineHeight: 1.6,
             fontFamily: 'monospace',
@@ -94,8 +94,15 @@ export default function EducationSection() {
             </Box>
           ))}
           <Box
+            component="button"
+            type="button"
             onClick={() => setModalOpen(true)}
             sx={{
+              font: 'inherit',
+              background: 'none',
+              border: 0,
+              padding: 0,
+              textAlign: 'left',
               cursor: 'pointer',
               color: 'text.secondary',
               '&:hover': { color: 'text.primary' },

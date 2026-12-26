@@ -46,13 +46,13 @@ export default function CourseworkModal({ open, onClose }) {
         <Typography
           sx={{
             fontFamily: 'monospace',
-            fontSize: '12px',
+            fontSize: '13px',
             color: 'text.secondary',
           }}
         >
           ~/coursework $ ls -a
         </Typography>
-        <IconButton size="small" onClick={onClose} sx={{ padding: '2px' }}>
+        <IconButton aria-label="close" size="small" onClick={onClose} sx={{ padding: '2px' }}>
           <CloseIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
         </IconButton>
       </Box>
@@ -61,7 +61,7 @@ export default function CourseworkModal({ open, onClose }) {
         <Typography
           sx={{
             fontFamily: 'monospace',
-            fontSize: '11px',
+            fontSize: '13px',
             color: 'text.secondary',
             marginBottom: '12px',
           }}
@@ -72,7 +72,7 @@ export default function CourseworkModal({ open, onClose }) {
         <Box
           sx={{
             fontFamily: 'monospace',
-            fontSize: '12px',
+            fontSize: '13px',
             lineHeight: 1.8,
             color: 'text.primary',
           }}

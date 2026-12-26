@@ -11,7 +11,7 @@ export default function SideQuestSection() {
       <Typography
         sx={{
           fontFamily: 'monospace',
-          fontSize: '12px',
+          fontSize: '13px',
           color: 'text.secondary',
           marginBottom: '8px',
         }}
@@ -34,7 +34,7 @@ export default function SideQuestSection() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '12px',
+                fontSize: '13px',
                 color: 'text.secondary',
                 marginBottom: '4px',
                 fontFamily: 'monospace',
@@ -62,7 +62,7 @@ export default function SideQuestSection() {
             </Box>
             <Typography
               sx={{
-                fontSize: '10px',
+                fontSize: '12px',
                 color: 'text.secondary',
                 textAlign: 'right',
                 marginTop: '2px',
@@ -74,7 +74,7 @@ export default function SideQuestSection() {
         ))}
         <Typography
           sx={{
-            fontSize: '10px',
+            fontSize: '12px',
             color: 'text.secondary',
             marginTop: '10px',
             fontFamily: 'monospace',

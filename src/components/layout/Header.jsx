@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import {
   Box,
@@ -24,15 +24,6 @@ export default function Header() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
-  // Set active tab based on hash or default to 'about'
-  useEffect(() => {
-    if (location.hash) {
-      setActiveTab(location.hash.substring(1));
-    } else if (isHomePage) {
-      setActiveTab('about');
-    }
-  }, [location.hash, isHomePage]);
-
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
@@ -48,7 +39,7 @@ export default function Header() {
   const drawer = (
     <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center', pt: 2 }}>
       <Box sx={{ display: 'flex', justifyContent: 'flex-end', px: 2 }}>
-        <IconButton onClick={handleDrawerToggle}>
+        <IconButton aria-label="close menu" onClick={handleDrawerToggle}>
           <CloseIcon />
         </IconButton>
       </Box>
@@ -60,7 +51,8 @@ export default function Header() {
                 to={item.id}
                 spy={true}
                 smooth={true}
-                offset={-70}
+                offset={-90}
+                href={`#${item.id}`}
                 duration={500}
                 onSetActive={() => setActiveTab(item.id)}
                 style={{ width: '100%', textDecoration: 'none', color: 'inherit' }}
@@ -170,31 +162,23 @@ export default function Header() {
                 height: 52,
               }}
             >
-              {navItems.map((item) => (
-                <ScrollLink
-                  key={item.id}
-                  to={item.id}
-                  spy={true}
-                  smooth={true}
-                  offset={-70}
-                  duration={500}
-                  onSetActive={() => setActiveTab(item.id)}
-                  style={{ textDecoration: 'none' }}
-                >
+              {navItems.map((item) => {
+                const isActive = isHomePage && activeTab === item.id;
+                const tab = (
                   <Box
                     sx={{
                       display: 'flex',
                       alignItems: 'center',
                       padding: '0 18px',
-                      fontSize: '12px',
-                      color: activeTab === item.id ? 'text.primary' : 'text.secondary',
+                      fontSize: '13px',
+                      color: isActive ? 'text.primary' : 'text.secondary',
                       borderRight: '1px solid',
                       borderColor: 'divider',
                       cursor: 'pointer',
                       fontFamily: 'monospace',
-                      borderBottom: activeTab === item.id ? '3px solid' : '3px solid transparent',
-                      borderBottomColor: activeTab === item.id ? 'text.primary' : 'transparent',
-                      backgroundColor: activeTab === item.id
+                      borderBottom: isActive ? '3px solid' : '3px solid transparent',
+                      borderBottomColor: isActive ? 'text.primary' : 'transparent',
+                      backgroundColor: isActive
                         ? (theme.palette.mode === 'light' ? '#f8f8f8' : '#2a2a2a')
                         : 'transparent',
                       height: '100%',
@@ -204,15 +188,35 @@ export default function Header() {
                       '&::before': {
                         content: '"./"',
                         color: 'text.secondary',
-                        fontSize: '11px',
+                        fontSize: '13px',
                         marginRight: '2px',
                       },
                     }}
                   >
                     {item.label}
                   </Box>
-                </ScrollLink>
-              ))}
+                );
+
+                return isHomePage ? (
+                  <ScrollLink
+                    key={item.id}
+                    to={item.id}
+                    href={`#${item.id}`}
+                    spy={true}
+                    smooth={true}
+                    offset={-90}
+                    duration={500}
+                    onSetActive={() => setActiveTab(item.id)}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    {tab}
+                  </ScrollLink>
+                ) : (
+                  <RouterLink key={item.id} to={`/#${item.id}`} style={{ textDecoration: 'none' }}>
+                    {tab}
+                  </RouterLink>
+                );
+              })}
             </Box>
           )}
 
@@ -221,7 +225,7 @@ export default function Header() {
             {isMobile && (
               <IconButton
                 color="inherit"
-                aria-label="open drawer"
+                aria-label="open menu"
                 edge="start"
                 onClick={handleDrawerToggle}
                 sx={{ ml: 1 }}

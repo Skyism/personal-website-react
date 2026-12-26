@@ -36,8 +36,7 @@ export default function SocialLinks({ direction = 'row', spacing = 1 }) {
           <IconButton
             component="a"
             href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(link.url.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
             color="inherit"
             sx={{
               transition: 'all 0.3s ease',
