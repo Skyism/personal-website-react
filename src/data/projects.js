@@ -1,5 +1,37 @@
 export const projects = [
   {
+    id: 'no-limit-poker',
+    title: 'Sequoia No Limit 2026: Most Rivers Seen Prize',
+    slug: 'no-limit-poker',
+    category: 'HACKATHON',
+    tags: ['Python', 'Game Theory', 'Simulation'],
+    featured: true,
+    shortDescription: 'Won the Most Rivers Seen side prize with our bot at Sequoia\'s No Limit 2026 poker competition, in a field of 146 bots',
+    fullDescription: `No Limit 2026 was Sequoia's poker bot competition. The game was a hold'em variant with three hole cards, two boards, and one discard before the river. Each bot had 1 ms to make a decision.
+
+One of the side prizes went to the team whose bot was still in the most hands when the river was dealt. We built for that prize instead of tournament points. Our bot limped in, called small raises, and rarely folded the turn, while keeping enough chips to stay at the table.
+
+I built the card strength tables, the discard logic, the opponent memory, and the practice bots we tested against. My teammate wrote the first version of the bot and analyzed our results after each round.`,
+    technologies: ['Python', 'NumPy', 'eval7', 'Monte Carlo Simulation', 'Game Theory'],
+    links: {
+      live: null,
+      github: null,
+      paper: null,
+    },
+    highlights: [
+      'Won the Most Rivers Seen side prize',
+      'Saw about 2.75 million rivers over six scored rounds, an estimated 650,000 more than the next team',
+      'Went from 19.1 rivers per table in the first scored round to 25.6 in the last',
+      'Built practice bots with different playing styles to compare new versions of our bot',
+    ],
+    period: 'November 2026',
+    impact: {
+      award: 'Most Rivers Seen',
+      riversSeen: '2.75M',
+      fieldSize: '146 bots',
+    },
+  },
+  {
     id: 'gossip-averaging',
     title: 'Self-Healing Gossip Averaging',
     slug: 'gossip-averaging',
