@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 
-export default function TerminalWindow({ title, children, sx }) {
+export default function TerminalWindow({ title, children, sx, bodySx }) {
   const isLight = (theme) => theme.palette.mode === 'light';
 
   return (
@@ -44,7 +44,7 @@ export default function TerminalWindow({ title, children, sx }) {
           {title}
         </Typography>
       </Box>
-      <Box sx={{ padding: '16px', fontFamily: 'monospace' }}>{children}</Box>
+      <Box sx={{ padding: '16px', fontFamily: 'monospace', ...bodySx }}>{children}</Box>
     </Box>
   );
 }

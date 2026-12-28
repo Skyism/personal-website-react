@@ -43,6 +43,9 @@ export default function ProjectDetail() {
         <Typography component="h1" sx={{ fontFamily: 'monospace', fontSize: { xs: '22px', md: '28px' }, fontWeight: 'bold', lineHeight: 1.3, marginTop: '16px' }}>
           # {project.title}
         </Typography>
+        <Typography sx={{ fontFamily: 'monospace', fontSize: '16px', fontWeight: 'bold', lineHeight: 1.5, marginTop: '8px' }}>
+          {project.headline}
+        </Typography>
         <Typography sx={{ fontFamily: 'monospace', fontSize: '14px', color: 'text.secondary', marginTop: '4px' }}>
           {project.period} · {project.category.toLowerCase()}/
         </Typography>
